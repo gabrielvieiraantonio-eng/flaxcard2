@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senhas Seguro</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senhas Seguro</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-container {
+            background-color: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border: 1px solid #334155;
+        }
+
+        #password-display {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.2rem;
+            word-break: break-all;
+            user-select: all;
+        }
+
+        .btn-copy {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .btn-copy:hover {
+            background: var(--primary-hover);
+        }
+
+        .setting {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        label {
+            color: var(--text-muted);
+        }
+
+        input[type="number"] {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: white;
+            padding: 5px;
+            border-radius: 4px;
+            width: 60px;
+            text-align: center;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .btn-generate {
+            width: 100%;
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-generate:hover {
+            opacity: 0.9;
+        }
+
+        .security-note {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Gerador de Senha Seguro</h1>
+    
+    <div class="result-container">
+        <span id="password-display">Clique em Gerar</span>
+        <button class="btn-copy" id="copy-btn">Copiar</button>
+    </div>
+
+    <div class="settings">
+        <div class="setting">
+            <label for="length">Comprimento (Recomendado: 14+)</label>
+            <input type="number" id="length" min="8" max="64" value="16">
+        </div>
+        <div class="setting">
+            <label for="uppercase">Incluir Letras Maiúsculas (A-Z)</label>
+            <input type="checkbox" id="uppercase" checked>
+        </div>
+        <div class="setting">
+            <label for="lowercase">Incluir Letras Minúsculas (a-z)</label>
+            <input type="checkbox" id="lowercase" checked>
+        </div>
+        <div class="setting">
+            <label for="numbers">Incluir Números (0-9)</label>
+            <input type="checkbox" id="numbers" checked>
+        </div>
+        <div class="setting">
+            <label for="symbols">Incluir Símbolos (!@#$%^&*)</label>
+            <input type="checkbox" id="symbols" checked>
+        </div>
+    </div>
+
+    <button class="btn-generate" id="generate-btn">Gerar Senha Forte</button>
+
+    <div class="security-note">
+        🔒 <strong>Privacidade garantida:</strong> Esta ferramenta roda inteiramente no seu navegador. Nenhuma senha é enviada ou salva na internet.
+    </div>
+</div>
+
+<script>
+    const displayEl = document.getElementById('password-display');
+    const copyBtn = document.getElementById('copy-btn');
+    const lengthEl = document.getElementById('length');
+    const uppercaseEl = document.getElementById('uppercase');
+    const lowercaseEl = document.getElementById('lowercase');
+    const numbersEl = document.getElementById('numbers');
+    const symbolsEl = document.getElementById('symbols');
+    const generateBtn = document.getElementById('generate-btn');
+
+    const charsMap = {
+        uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+        lowercase: 'abcdefghijklmnopqrstuvwxyz',
+        numbers: '0123456789',
+        symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?'
+    };
+
+    // Função de geração segura usando a Crypto API do navegador
+    function generateSecurePassword() {
+        let length = parseInt(lengthEl.value);
+        
+        // Validações básicas de tamanho
+        if (isNaN(length) || length < 8) length = 8;
+        if (length > 64) length = 64;
+        lengthEl.value = length;
+
+        let allowedChars = '';
+        if (uppercaseEl.checked) allowedChars += charsMap.uppercase;
+        if (lowercaseEl.checked) allowedChars += charsMap.lowercase;
+        if (numbersEl.checked) allowedChars += charsMap.numbers;
+        if (symbolsEl.checked) allowedChars += charsMap.symbols;
+
+        if (allowedChars === '') {
+            displayEl.innerText = 'Selecione uma opção!';
+            return;
+        }
+
+        let password = '';
+        
+        // Cria um array de números aleatórios seguros usando criptografia do sistema operacional/navegador
+        const randomValues = new Uint32Array(length);
+        window.crypto.getRandomValues(randomValues);
+
+        for (let i = 0; i < length; i++) {
+            // Usa o valor seguro para pegar um caractere do pool
+            const randomIndex = randomValues[i] % allowedChars.length;
+            password += allowedChars.charAt(randomIndex);
+        }
+
+        displayEl.innerText = password;
+        copyBtn.innerText = 'Copiar';
+    }
+
+    // Função para copiar para a área de transferência de forma segura
+    function copyToClipboard() {
+        const password = displayEl.innerText;
+        if (password === 'Clique em Gerar' || password === 'Selecione uma opção!') return;
+
+        navigator.clipboard.writeText(password).then(() => {
+            copyBtn.innerText = 'Copiado!';
+            setTimeout(() => {
+                copyBtn.innerText = 'Copiar';
+            }, 2000);
+        }).catch(err => {
+            console.error('Erro ao copiar: ', err);
+        });
+    }
+
+    // Event Listeners
+    generateBtn.addEventListener('click', generateSecurePassword);
+    copyBtn.addEventListener('click', copyToClipboard);
+
+    // Gerar uma senha automaticamente ao carregar a página
+    window.addEventListener('DOMContentLoaded', generateSecurePassword);
+</script>
+
+</body>
+</html>
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-container {
+            background-color: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border: 1px solid #334155;
+        }
+
+        #password-display {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.2rem;
+            word-break: break-all;
+            user-select: all;
+        }
+
+        .btn-copy {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .btn-copy:hover {
+            background: var(--primary-hover);
+        }
+
+        .setting {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        label {
+            color: var(--text-muted);
+        }
+
+        input[type="number"] {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: white;
+            padding: 5px;
+            border-radius: 4px;
+            width: 60px;
+            text-align: center;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .btn-generate {
+            width: 100%;
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-generate:hover {
+            opacity: 0.9;
+        }
+
+        .security-note {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Gerador de Senha Seguro</h1>
+    
+    <div class="result-container">
+        <span id="password-display">Clique em Gerar</span>
+        <button class="btn-copy" id="copy-btn">Copiar</button>
+    </div>
+
+    <div class="settings">
+        <div class="setting">
+            <label for="length">Comprimento (Recomendado: 14+)</label>
+            <input type="number" id="length" min="8" max="64" value="16">
+        </div>
+        <div class="setting">
+            <label for="uppercase">Incluir Letras Maiúsculas (A-Z)</label>
+            <input type="checkbox" id="uppercase" checked>
+        </div>
+        <div class="setting">
+            <label for="lowercase">Incluir Letras Minúsculas (a-z)</label>
+            <input type="checkbox" id="lowercase" checked>
+        </div>
+        <div class="setting">
+            <label for="numbers">Incluir Números (0-9)</label>
+            <input type="checkbox" id="numbers" checked>
+        </div>
+        <div class="setting">
+            <label for="symbols">Incluir Símbolos (!@#$%^&*)</label>
+            <input type="checkbox" id="symbols" checked>
+        </div>
+    </div>
+
+    <button class="btn-generate" id="generate-btn">Gerar Senha Forte</button>
+
+    <div class="security-note">
+        🔒 <strong>Privacidade garantida:</strong> Esta ferramenta roda inteiramente no seu navegador. Nenhuma senha é enviada ou salva na internet.
+    </div>
+</div>
+
+<script>
+    const displayEl = document.getElementById('password-display');
+    const copyBtn = document.getElementById('copy-btn');
+    const lengthEl = document.getElementById('length');
+    const uppercaseEl = document.getElementById('uppercase');
+    const lowercaseEl = document.getElementById('lowercase');
+    const numbersEl = document.getElementById('numbers');
+    const symbolsEl = document.getElementById('symbols');
+    const generateBtn = document.getElementById('generate-btn');
+
+    const charsMap = {
+        uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+        lowercase: 'abcdefghijklmnopqrstuvwxyz',
+        numbers: '0123456789',
+        symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?'
+    };
+
+    // Função de geração segura usando a Crypto API do navegador
+    function generateSecurePassword() {
+        let length = parseInt(lengthEl.value);
+        
+        // Validações básicas de tamanho
+        if (isNaN(length) || length < 8) length = 8;
+        if (length > 64) length = 64;
+        lengthEl.value = length;
+
+        let allowedChars = '';
+        if (uppercaseEl.checked) allowedChars += charsMap.uppercase;
+        if (lowercaseEl.checked) allowedChars += charsMap.lowercase;
+        if (numbersEl.checked) allowedChars += charsMap.numbers;
+        if (symbolsEl.checked) allowedChars += charsMap.symbols;
+
+        if (allowedChars === '') {
+            displayEl.innerText = 'Selecione uma opção!';
+            return;
+        }
+
+        let password = '';
+        
+        // Cria um array de números aleatórios seguros usando criptografia do sistema operacional/navegador
+        const randomValues = new Uint32Array(length);
+        window.crypto.getRandomValues(randomValues);
+
+        for (let i = 0; i < length; i++) {
+            // Usa o valor seguro para pegar um caractere do pool
+            const randomIndex = randomValues[i] % allowedChars.length;
+            password += allowedChars.charAt(randomIndex);
+        }
+
+        displayEl.innerText = password;
+        copyBtn.innerText = 'Copiar';
+    }
+
+    // Função para copiar para a área de transferência de forma segura
+    function copyToClipboard() {
+        const password = displayEl.innerText;
+        if (password === 'Clique em Gerar' || password === 'Selecione uma opção!') return;
+
+        navigator.clipboard.writeText(password).then(() => {
+            copyBtn.innerText = 'Copiado!';
+            setTimeout(() => {
+                copyBtn.innerText = 'Copiar';
+            }, 2000);
+        }).catch(err => {
+            console.error('Erro ao copiar: ', err);
+        });
+    }
+
+    // Event Listeners
+    generateBtn.addEventListener('click', generateSecurePassword);
+    copyBtn.addEventListener('click', copyToClipboard);
+
+    // Gerar uma senha automaticamente ao carregar a página
+    window.addEventListener('DOMContentLoaded', generateSecurePassword);
+</script>
+
+</body>
+</html>
